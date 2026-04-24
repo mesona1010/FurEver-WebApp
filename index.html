@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FurEver AI Health Care</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="phone">
+
+    <section class="page active" id="homePage">
+      <div class="logo-box">
+  <div class="logo-circle">🐾</div>
+  <h1>FurEver AI Health Care</h1>
+  <p class="subtitle">AI智慧寵物永續飲食健康管理系統</p>
+</div>
+
+      <div class="hero-card">
+        <h2>讓 AI 成為毛孩的健康守護者</h2>
+        <p>
+          透過健康資料分析、個人化飲食推薦與永續循環機制，
+          協助飼主降低試錯成本，守護毛孩健康。
+        </p>
+      </div>
+
+      <button onclick="showPage('profilePage')">開始使用</button>
+      <button class="secondary" onclick="showPage('aboutPage')">了解產品</button>
+    </section>
+
+    <section class="page" id="aboutPage">
+      <h2>產品核心功能</h2>
+
+      <div class="feature">
+        <h3>AI健康分析</h3>
+        <p>分析毛孩年齡、體重、疾病、活動量與飲食習慣。</p>
+      </div>
+
+      <div class="feature">
+        <h3>個人化飲食推薦</h3>
+        <p>針對糖尿病、腎臟病、泌尿問題與肥胖提供飲食建議。</p>
+      </div>
+
+      <div class="feature">
+        <h3>永續循環機制</h3>
+        <p>導入即期食品媒合、未開封飼料共享與包裝回收點數。</p>
+      </div>
+
+      <button onclick="showPage('profilePage')">建立毛孩資料</button>
+      <button class="secondary" onclick="showPage('homePage')">回首頁</button>
+    </section>
+
+    <section class="page" id="profilePage">
+      <h2>建立毛孩資料</h2>
+
+      <label>毛孩名字</label>
+      <input type="text" id="petName" placeholder="例如：橘子" />
+
+      <label>年齡</label>
+      <input type="number" id="age" placeholder="例如：8" />
+
+      <label>體重（kg）</label>
+      <input type="number" id="weight" placeholder="例如：5.2" />
+
+      <label>健康狀況</label>
+      <select id="condition">
+        <option value="diabetes">糖尿病</option>
+        <option value="kidney">腎臟病</option>
+        <option value="urinary">泌尿問題</option>
+        <option value="obesity">肥胖</option>
+      </select>
+
+      <label>活動量</label>
+      <select id="activity">
+        <option value="low">低</option>
+        <option value="normal">普通</option>
+        <option value="high">高</option>
+      </select>
+
+      <button onclick="generateRecommendation()">產生 AI 飲食建議</button>
+      <button class="secondary" onclick="showPage('homePage')">回首頁</button>
+    </section>
+
+    <section class="page" id="resultPage">
+      <h2>AI 分析結果</h2>
+      <div id="resultBox"></div>
+
+      <button onclick="showPage('trackingPage')">前往健康追蹤</button>
+      <button class="secondary" onclick="showPage('profilePage')">重新輸入</button>
+    </section>
+
+    <section class="page" id="trackingPage">
+
+<div class="feature">
+  <h3>體重趨勢圖</h3>
+  <canvas id="weightChart"></canvas>
+</div>
+
+      <h2>健康追蹤與永續管理</h2>
+
+      <div class="feature">
+        <h3>健康追蹤</h3>
+        <p>記錄體重、喝水量、排尿狀況與食慾變化。</p>
+      </div>
+
+      <div class="feature">
+        <h3>永續提醒</h3>
+        <p>提醒飼主避免過度囤貨，優先選擇小包裝或試吃包。</p>
+      </div>
+
+      <div class="feature">
+        <h3>循環共享</h3>
+        <p>未來可導入未開封飼料轉讓、即期食品媒合與包裝回收點數。</p>
+      </div>
+
+      <button onclick="showPage('homePage')">回首頁</button>
+    </section>
+
+<nav class="bottom-nav">
+  <button onclick="showPage('homePage')">🏠<br>首頁</button>
+  <button onclick="showPage('profilePage')">🐾<br>毛孩</button>
+  <button onclick="showPage('trackingPage')">📈<br>健康</button>
+</nav>
+
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
